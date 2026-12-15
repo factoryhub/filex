@@ -220,6 +220,15 @@ JWT on) is wired with `--set onlyoffice.enabled=true`,
 `--set onlyoffice.url=https://office.example.com` and
 `--set onlyoffice.jwtSecret=<its JWT_SECRET>`.
 
+**Bundled ClamAV.** Set `antivirus.enabled=true` to deploy ClamAV and
+automatically configure filex in daemon mode. The chart creates a 2 Gi PVC,
+ClamAV Service, Deployment and an ingress NetworkPolicy that allows TCP port
+3310 only from filex pods in the release. Override the Service address with
+`antivirus.address` only for an external ClamAV deployment; when it is blank,
+the chart uses `<release>-clamav:3310`. Storage and image settings are under
+`antivirus.storage`, `antivirus.storageClass`, `antivirus.image` and
+`antivirus.pullPolicy`.
+
 **Versions.** The chart has its own version; its `APP VERSION` is the filex
 release it installs (the image tag follows it unless you set `image.tag`).
 Without `--version` you get the newest. To pin one, and to upgrade later with

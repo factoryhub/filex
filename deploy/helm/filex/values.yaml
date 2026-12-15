@@ -377,6 +377,13 @@ antivirus:
   # or a unix socket path (`/var/run/clamav/clamd.ctl`) if you run clamd as a
   # sidecar and share the socket directory.
   address: ""
+  image: clamav/clamav:1.4.6_base
+  pullPolicy: IfNotPresent
+  storage: 2Gi
+  storageClass: ""
+  freshclamChecks: 1
+  maxFileSize: 512M
+  maxScanSize: 1G
 
 # Any extra FILEX_* overrides (see docs/CONFIGURATION.md). Everything the
 # blocks above do not model goes here — including the antivirus variables that
